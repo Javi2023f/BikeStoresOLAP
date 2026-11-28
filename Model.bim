@@ -1,0 +1,708 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1200,
+  "model": {
+    "culture": "es-ES",
+    "dataSources": [
+      {
+        "name": "SqlServer DESKTOP-84NLQRK BikeStoresDW",
+        "connectionString": "Provider=SQLOLEDB;Data Source=DESKTOP-84NLQRK;Initial Catalog=BikeStoresDW;User ID=sa;Persist Security Info=false",
+        "impersonationMode": "impersonateServiceAccount",
+        "annotations": [
+          {
+            "name": "ConnectionEditUISource",
+            "value": "SqlServer"
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "Customer",
+        "columns": [
+          {
+            "name": "customer_sk",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "customer_sk",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "customer_id",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "first_name",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "first_name",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "last_name",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "last_name",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "phone",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "phone",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "email",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "email",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "street",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "street",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "city",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "state",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "zip_code",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "zip_code",
+            "sourceProviderType": "Char"
+          },
+          {
+            "type": "calculated",
+            "name": "Columna calculada 1",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "expression": "CONCATENATE( CONCATENATE(Customer[first_name], \" \"), Customer[last_name])"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCustomer",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dw].[DimCustomer].*   FROM [dw].[DimCustomer] ",
+              "dataSource": "SqlServer DESKTOP-84NLQRK BikeStoresDW"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dw].[DimCustomer].*   FROM [dw].[DimCustomer] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimCustomer"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dw"
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "date_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "full_date",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "full_date",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "day_number_of_week",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "day_number_of_week",
+            "sourceProviderType": "UnsignedTinyInt"
+          },
+          {
+            "name": "day_name_of_week",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "day_name_of_week",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "day_number_of_month",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "day_number_of_month",
+            "sourceProviderType": "UnsignedTinyInt"
+          },
+          {
+            "name": "day_number_of_year",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "day_number_of_year",
+            "sourceProviderType": "SmallInt"
+          },
+          {
+            "name": "week_number_of_year",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "week_number_of_year",
+            "sourceProviderType": "UnsignedTinyInt"
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "month_number_of_year",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "month_number_of_year",
+            "sourceProviderType": "UnsignedTinyInt"
+          },
+          {
+            "name": "calendar_quarter",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "calendar_quarter",
+            "sourceProviderType": "UnsignedTinyInt"
+          },
+          {
+            "name": "calendar_year",
+            "dataType": "int64",
+            "sourceColumn": "calendar_year",
+            "sourceProviderType": "SmallInt"
+          },
+          {
+            "name": "calendar_semester",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "calendar_semester",
+            "sourceProviderType": "UnsignedTinyInt"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dw].[DimDate].*   FROM [dw].[DimDate] ",
+              "dataSource": "SqlServer DESKTOP-84NLQRK BikeStoresDW"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dw].[DimDate].*   FROM [dw].[DimDate] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimDate"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dw"
+          }
+        ]
+      },
+      {
+        "name": "Product",
+        "columns": [
+          {
+            "name": "product_sk",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "product_sk",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "product_id",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "product_id",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "brand_name",
+            "dataType": "string",
+            "sourceColumn": "brand_name",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "category_name",
+            "dataType": "string",
+            "sourceColumn": "category_name",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "model_year",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "model_year",
+            "sourceProviderType": "SmallInt"
+          },
+          {
+            "name": "list_price",
+            "dataType": "double",
+            "isHidden": true,
+            "sourceColumn": "list_price",
+            "sourceProviderType": "Numeric"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimProduct",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dw].[DimProduct].*   FROM [dw].[DimProduct] ",
+              "dataSource": "SqlServer DESKTOP-84NLQRK BikeStoresDW"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dw].[DimProduct].*   FROM [dw].[DimProduct] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimProduct"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dw"
+          }
+        ]
+      },
+      {
+        "name": "Staff",
+        "columns": [
+          {
+            "name": "staff_sk",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "staff_sk",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "staff_id",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "staff_id",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "first_name",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "first_name",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "last_name",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "last_name",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "email",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "email",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "phone",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "phone",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "active",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "active",
+            "sourceProviderType": "UnsignedTinyInt"
+          },
+          {
+            "name": "manager_id",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "manager_id",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "type": "calculated",
+            "name": "Columna calculada 1",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "expression": "CONCATENATE(CONCATENATE(Staff[first_name], \" \"),Staff[last_name])"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimStaff",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dw].[DimStaff].*   FROM [dw].[DimStaff] ",
+              "dataSource": "SqlServer DESKTOP-84NLQRK BikeStoresDW"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dw].[DimStaff].*   FROM [dw].[DimStaff] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimStaff"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dw"
+          }
+        ]
+      },
+      {
+        "name": "Store",
+        "columns": [
+          {
+            "name": "store_sk",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "store_sk",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "store_id",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "store_id",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "store_name",
+            "dataType": "string",
+            "sourceColumn": "store_name",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "phone",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "phone",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "email",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "email",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "street",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "street",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "city",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "state",
+            "sourceProviderType": "Char"
+          },
+          {
+            "name": "zip_code",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "zip_code",
+            "sourceProviderType": "Char"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimStore",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dw].[DimStore].*   FROM [dw].[DimStore] ",
+              "dataSource": "SqlServer DESKTOP-84NLQRK BikeStoresDW"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dw].[DimStore].*   FROM [dw].[DimStore] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DimStore"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dw"
+          }
+        ]
+      },
+      {
+        "name": "Orders",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "order_id",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "item_id",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "item_id",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "order_date_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "order_date_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "required_date_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "required_date_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "shipped_date_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "shipped_date_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "customer_sk",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "customer_sk",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "staff_sk",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "staff_sk",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "store_sk",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "store_sk",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "product_sk",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "product_sk",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "quantity",
+            "dataType": "int64",
+            "sourceColumn": "quantity",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "list_price",
+            "dataType": "double",
+            "sourceColumn": "list_price",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "discount",
+            "dataType": "double",
+            "sourceColumn": "discount",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "order_status",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "order_status",
+            "sourceProviderType": "UnsignedTinyInt"
+          },
+          {
+            "name": "order_date",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "order_date",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "required_date",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "required_date",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "shipped_date",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "shipped_date",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "type": "calculated",
+            "name": "PrecioDescuento",
+            "dataType": "double",
+            "isDataTypeInferred": true,
+            "expression": "Orders[list_price] *(1 - Orders[discount])"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactOrders",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dw].[FactOrders].*   FROM [dw].[FactOrders] ",
+              "dataSource": "SqlServer DESKTOP-84NLQRK BikeStoresDW"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dw].[FactOrders].*   FROM [dw].[FactOrders] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "FactOrders"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dw"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "ba7605b2-f31c-4f1b-8db4-63ccc5a715cc",
+        "fromTable": "Orders",
+        "fromColumn": "required_date_key",
+        "toTable": "DimDate",
+        "toColumn": "date_key",
+        "isActive": false
+      },
+      {
+        "name": "b97cba08-2f1a-4e27-a3ca-275f7324fb59",
+        "fromTable": "Orders",
+        "fromColumn": "shipped_date_key",
+        "toTable": "DimDate",
+        "toColumn": "date_key",
+        "isActive": false
+      },
+      {
+        "name": "81804c89-1e22-4ca3-90da-d1cbf61b470b",
+        "fromTable": "Orders",
+        "fromColumn": "customer_sk",
+        "toTable": "Customer",
+        "toColumn": "customer_sk"
+      },
+      {
+        "name": "68ac271e-e801-4a09-aef5-3f3fe9f40b56",
+        "fromTable": "Orders",
+        "fromColumn": "order_date_key",
+        "toTable": "DimDate",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "95c5600a-8474-47c9-88df-e9708f416897",
+        "fromTable": "Orders",
+        "fromColumn": "product_sk",
+        "toTable": "Product",
+        "toColumn": "product_sk"
+      },
+      {
+        "name": "c4f7d9ed-000b-446d-8181-d2f90b2c24b2",
+        "fromTable": "Orders",
+        "fromColumn": "staff_sk",
+        "toTable": "Staff",
+        "toColumn": "staff_sk"
+      },
+      {
+        "name": "e685219b-ee45-4268-a056-87fb6fe03380",
+        "fromTable": "Orders",
+        "fromColumn": "store_sk",
+        "toTable": "Store",
+        "toColumn": "store_sk"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "400"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
